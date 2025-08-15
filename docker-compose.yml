@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  goofish-collector:
+    build: .
+    image: goofish-collector:latest
+    container_name: goofish-collector
+    
+    # 环境变量
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DISPLAY=:99
+      
+    # 挂载卷 - 输出目录
+    volumes:
+      - ./output:/app/output
+      - ./logs:/app/logs
+      
+    # 交互式终端
+    stdin_open: true
+    tty: true
+    
+    # 网络设置
+    network_mode: "bridge"
+    
+    # 资源限制（可选）
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    
+    # 重启策略
+    restart: unless-stopped
+    
+    # 如果需要传递店铺URL，可以通过environment变量
+    # environment:
+    #   - SHOP_URL=https://www.goofish.com/personal?userId=133100664
